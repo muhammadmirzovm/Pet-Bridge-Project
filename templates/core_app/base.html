@@ -1,0 +1,116 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PetBridge{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="bg-light">
+
+<nav class="my_navbar navbar fixed-top navbar-expand-lg navbar-dark rounded-bottom">
+  <div class="container">
+    <a class="my_logo-img" href="{% url 'home' %}"><img src="{% static 'images/petbridge_logo.png' %}" alt="PetBridge Logo"></a>
+    <a class="navbar-brand fw-bold my_logo-text" href="{% url 'home' %}">PetBridge</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'breeding_list' %}">{% trans 'Breeding' %}</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'selling_list' %}">{% trans 'Selling' %}</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">{% trans 'About Us' %}</a></li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <div class="dropdown">
+            {% get_current_language as CURRENT_LANGUAGE %}
+            {% get_available_languages as LANGUAGES %}
+            {% get_language_info_list for LANGUAGES as languages %}
+        
+            <button class="btn lang-badge-button d-flex align-items-center px-3 py-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="{% static 'images/flags/' %}{{ CURRENT_LANGUAGE }}.png" alt="{{ CURRENT_LANGUAGE }}" width="20" height="14" class="me-2">
+              <span class="lang-code-text">{{ CURRENT_LANGUAGE|upper }}</span>
+              <i class="ms-2 bi bi-chevron-down"></i>
+            </button>
+        
+            <ul class="dropdown-menu lang-dropdown-menu shadow-sm rounded-3 mt-2">
+              {% for language in languages %}
+                <li>
+                  <form action="{% url 'set_language' %}" method="post" class="d-inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="language" value="{{ language.code }}">
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" class="dropdown-item d-flex align-items-center {% if language.code == CURRENT_LANGUAGE %}active{% endif %}">
+                      <img src="{% static 'images/flags/' %}{{ language.code }}.png" alt="{{ language.code }}" width="20" height="14" class="me-2">
+                      {{ language.name_local }}
+                    </button>
+                  </form>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </li>
+        
+
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">{{ user.username|title }}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'chat_list' %}">💬 {% trans 'Chats' %}</a></li>
+          <li class="nav-item">
+            <a href="{% url 'logout' %}" class="Btn" style="text-decoration: none;">
+              <div class="sign">
+                <svg viewBox="0 0 512 512">
+                  <path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path>
+                </svg>
+              </div>
+              <div class="text">{% trans 'Logout' %}</div>
+            </a>
+          </li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">{% trans 'Login' %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'signup' %}">{% trans 'Sign Up' %}</a></li>
+        {% endif %}
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+{% if messages %}
+  <div id="message-container" style="position: fixed; top: 80px; right: 20px; z-index: 1050; width: 300px;">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show rounded-pill shadow-sm mb-2" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<main class="container mt-4">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="bg-success text-white text-center mt-5 p-3 rounded-top d-flex flex-column flex-lg-row">
+  <h5 class="col-12 col-lg-6">&copy; {% now "Y" %} PetBridge — {% trans 'Built for Pet Lovers' %} 🐾</h5>
+  <div class="socials col-12 col-lg-6 mt-3 mt-lg-0">
+    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#"><i class="fa-brands fa-telegram"></i></a>
+    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+    <h6>version 1.1.0.0</h6>
+  </div>
+  
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

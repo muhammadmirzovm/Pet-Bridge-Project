@@ -1,0 +1,44 @@
+{% extends "core_app/base.html" %}
+{% load crispy_forms_tags %}
+{% load i18n %}
+{% block title %}{% trans 'Edit Profile' %} | PetBridge{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width: 600px;">
+  <div class="card shadow rounded-4 border border-teal bg-white p-4">
+    <h2 class="mb-4 fw-bold text-teal text-center">{% trans 'Edit Your Profile' %}</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        {{ user_form|crispy }}
+      </div>
+      <div class="mb-3">
+        {{ profile_form|crispy }}
+      </div>
+
+      <div class="d-flex justify-content-between">
+        <a href="{% url 'profile' %}" class="btn btn-outline-teal rounded-pill">
+          {% trans 'Cancel' %} <i class="fa-solid fa-xmark"></i>
+        </a>
+        <button type="submit" class="btn btn-outline-teal rounded-pill fw-semibold px-4 py-2">
+          {% trans 'Save Changes' %} <i class="fa-solid fa-check"></i>
+        </button>
+      </div>
+    </form>
+
+    <hr class="my-4">
+
+    <div class="text-center d-flex flex-column gap-3">
+      <a href="{% url 'password_change' %}" class="btn btn-outline-teal rounded-pill fw-semibold px-4 py-2">
+        <i class="fa-solid fa-key me-2"></i> {% trans 'Change Password' %}
+      </a>
+
+      <a href="{% url 'password_reset' %}" class="btn btn-outline-teal rounded-pill fw-semibold px-4 py-2">
+        <i class="fa-solid fa-unlock-keyhole me-2"></i> {% trans 'Forgot Password? Reset Here' %}
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

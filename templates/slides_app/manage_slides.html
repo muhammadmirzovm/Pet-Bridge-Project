@@ -1,0 +1,39 @@
+{% extends "core_app/base.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Manage Slides' %} | PetBridge{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-teal">🖼️ {% trans 'Manage Slides' %}</h2>
+    <a href="{% url 'add_slide' %}" class="btn btn-outline-teal rounded-pill fw-semibold px-4 py-2">
+      <i class="fa-solid fa-plus me-2"></i> {% trans 'Add New Slide' %}
+    </a>
+  </div>
+
+  <div class="row">
+    {% for slide in slides %}
+    <div class="col-md-4 mb-4">
+      <div class="card shadow rounded-4 border border-teal h-100">
+        <img
+          src="{{ slide.image.url }}"
+          class="card-img-top rounded-top-4"
+          alt="Slide image"
+          style="height: 200px; object-fit: cover;"
+        />
+        <div class="card-body d-flex flex-column justify-content-between">
+          <h5 class="card-title fw-semibold text-center">{{ slide.title }}</h5>
+          <a href="{% url 'delete_slide' slide.id %}" class="btn btn-outline-danger rounded-pill fw-semibold mt-3">
+            <i class="fa-solid fa-trash me-2"></i> {% trans 'Delete Slide' %}
+          </a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="text-center text-muted mt-5">
+      <p>{% trans 'No slides available yet.' %}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

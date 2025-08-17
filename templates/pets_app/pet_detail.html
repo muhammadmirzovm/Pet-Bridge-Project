@@ -1,0 +1,88 @@
+{% extends "core_app/base.html" %}
+{% load static %}
+{% load i18n %}
+{% block title %}{{ pet.name }} | {% trans 'Pet Details' %}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row g-4">
+    <!-- Left: Pet Images -->
+    <div class="col-md-6">
+      <div class="border rounded-4 shadow-sm p-3 bg-white">
+        {% for photo in pet.photos.all %}
+          <img src="{{ photo.photo.url }}" alt="Pet photo" class="img-fluid rounded-4 mb-3" style="height: 400px; object-fit: cover;">
+        {% empty %}
+          <img src="{% static 'images/default_picture.jpg' %}" alt="Default image" class="img-fluid rounded-4 mb-3" style="height: 400px; object-fit: cover;">
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Right: Pet Information -->
+    <div class="col-md-6">
+      <div class="border rounded-4 shadow-sm p-4 bg-light h-100">
+        <h2 class="fw-bold text-teal mb-3">{{ pet.name }}</h2>
+        <p class="mb-2"><strong class="text-teal">{% trans 'Biography' %}:</strong> {{ pet.biography }}</p>
+        <p class="mb-2"><strong class="text-teal">{% trans 'Species' %}:</strong> {{ pet.species }}</p>
+        <p class="mb-2"><strong class="text-teal">{% trans 'Gender' %}:</strong> {{ pet.gender }}</p>
+        <p class="mb-2"><strong class="text-teal">{% trans 'Birthday' %}:</strong> {{ pet.birthday }}</p>
+        <p class="mb-2"><strong class="text-teal">{% trans 'Purpose' %}:</strong> {{ pet.purpose }}</p>
+        <p class="mb-2"><strong class="text-teal">{% trans 'Location' %}:</strong> {{ pet.location }}</p>
+        <p class="mb-2"><strong class="text-teal">{% trans 'Owner' %}:</strong> {{ pet.user.username | title }}</p>
+        {% if pet.price %}
+        <p class="mb-4"><strong class="text-teal">{% trans 'Price' %}:</strong> ${{ pet.price }}</p>
+        {% endif %}
+        {% if pet.user != user %}
+          <a href="{% url 'private_chat' pet.user.pk %}" class="btn btn-outline-teal rounded-pill px-4">
+            <i class="fa-solid fa-comments me-2"></i> {% trans 'Chat with' %} {{ pet.user.username }}
+          </a>
+        {% else %}
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'pet_update' pet.id %}" class="btn btn-outline-warning rounded-pill px-4">
+              <i class="fa-solid fa-pen me-2"></i> {% trans 'Edit Information' %}
+            </a>
+
+            <a href="{% url 'pet_delete' pet.id %}" class="btn btn-danger rounded-pill px-4 fw-semibold text-white shadow-sm"> <i class="fa-solid fa-trash me-2"></i> Delete Pet </a>
+            {% for photo in pet.photos.all %}
+              <a href="{% url 'update_pet_photo' photo.id %}" class="btn btn-outline-danger rounded-pill px-4">
+                <i class="fa-solid fa-image me-2"></i> {% trans 'Edit Photo' %}
+              </a>
+              <form method="post" action="{% url 'delete_pet_photo' photo.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger rounded-pill px-3" onclick="return confirm('Are you sure you want to delete this photo?');">
+                  <i class="fa-solid fa-trash me-1"></i> {% trans 'Delete Photo' %}
+                </button>
+              </form>
+            {% empty %}
+              <p class="text-muted">{% trans 'No photos available.' %}</p>
+            {% endfor %}
+
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Like / Unlike: Only if not owner -->
+  {% if pet.user != user %}
+    <div class="row mt-5">
+      <div class="col text-center">
+        {% if is_favorite %}
+          <form method="post" action="{% url 'remove_from_favorites' pet.id %}">
+            {% csrf_token %}
+            <button class="btn btn-danger rounded-pill px-4">
+              <i class="fa fa-heart-broken me-2"></i> {% trans 'Unlike' %}
+            </button>
+          </form>
+        {% else %}
+          <form method="post" action="{% url 'add_to_favorites' pet.id %}">
+            {% csrf_token %}
+            <button class="btn btn-outline-danger rounded-pill px-4">
+              <i class="fa fa-heart me-2"></i> {% trans 'Like' %}
+            </button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

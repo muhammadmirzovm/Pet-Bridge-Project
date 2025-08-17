@@ -1,0 +1,26 @@
+{% extends "core_app/base.html" %}
+{% load crispy_forms_tags %}
+{% load i18n %}
+{% block title %}{% trans 'Add Slide' %} | PetBridge{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width: 600px;">
+  <div class="card shadow rounded-4 border border-teal bg-white p-4">
+    <h2 class="fw-bold mb-4 text-teal text-center">🖼️ {% trans 'Add New Slide' %}</h2>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        {{ form|crispy }}
+      </div>
+
+      <div class="d-flex justify-content-end">
+        <button type="submit" class="btn btn-outline-teal rounded-pill fw-semibold px-4 py-2">
+          <i class="fa-solid fa-upload me-2"></i> {% trans 'Upload Slide' %}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

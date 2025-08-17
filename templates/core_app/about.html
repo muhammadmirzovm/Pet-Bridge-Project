@@ -1,0 +1,40 @@
+{% extends 'core_app/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "About Us" %} | PetBridge{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="text-center mb-4" style="color: #009688;">🐾 {% trans "About PetBridge" %}</h1>
+  
+  <div class="card shadow-sm p-4 rounded-4 mb-4" style="border-left: 5px solid #009688;">
+    <p class="fs-5">
+      <strong>PetBridge</strong> {% trans "is your digital bridge to pet happiness! We are dedicated to helping pet lovers connect, breed, buy, and sell pets in a safe and friendly online environment." %}
+    </p>
+    
+    <p class="fs-5">
+      {% trans "Our mission is to create a community where responsible pet ownership thrives, and every pet finds a loving home. Whether you’re here to find a new furry friend or to connect your pets for breeding, PetBridge is here to help." %}
+    </p>
+    
+    <p class="fs-5 mb-0">
+      {% trans "Thank you for being part of our journey!" %} 🐶🐱🐰
+    </p>
+  </div>
+
+  <!-- Social Media Buttons -->
+  <div class="text-center">
+    <a href="https://instagram.com/yourpage" class="btn btn-lg btn-outline-danger mx-2 mb-2" style="width: 200px;" target="_blank">
+      <i class="fab fa-instagram me-2"></i> Instagram
+    </a>
+    <a href="https://t.me/yourchannel" class="btn btn-lg btn-outline-primary mx-2 mb-2" style="width: 200px;" target="_blank">
+      <i class="fab fa-telegram-plane me-2"></i> Telegram
+    </a>
+    <a href="https://youtube.com/yourchannel" class="btn btn-lg btn-outline-danger mx-2 mb-2" style="width: 200px;" target="_blank">
+      <i class="fab fa-youtube me-2"></i> YouTube
+    </a>
+    <a href="https://facebook.com/yourpage" class="btn btn-lg btn-outline-primary mx-2 mb-2" style="width: 200px;" target="_blank">
+      <i class="fab fa-facebook-f me-2"></i> Facebook
+    </a>
+  </div>
+</div>
+{% endblock %}

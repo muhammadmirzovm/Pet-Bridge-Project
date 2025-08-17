@@ -1,0 +1,44 @@
+{% extends "core_app/base.html" %}
+{% load chat_tags %}
+{% load i18n %}
+{% block title %}{% trans 'Your Chats' %} | PetBridge{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="fw-bold text-teal mb-4">💬 {% trans 'Your Conversations' %}</h2>
+
+  {% if message_users %}
+    <div class="list-group rounded-4 shadow-sm border border-teal">
+      {% for user in message_users %}
+        <div class="list-group-item d-flex justify-content-between align-items-center border-bottom">
+          <div class="d-flex align-items-center gap-3">
+            <div class="rounded-circle bg-teal text-white d-flex justify-content-center align-items-center" style="width: 40px; height: 40px;">
+              {{ user.username|slice:":1"|upper }}
+            </div>
+            <strong class="fs-5">{{ user.username|title }}</strong>
+          </div>
+
+          <div class="position-relative">
+            <a href="{% url 'private_chat' user.id %}" class="btn btn-outline-teal rounded-pill px-4 py-1">
+              <i class="fa-solid fa-comments me-2"></i> {% trans 'Chat' %}
+            </a>
+
+            {% with unread_count=unread_counts|get_item:user %}
+              {% if unread_count > 0 %}
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                  {{ unread_count }}
+                </span>
+              {% endif %}
+            {% endwith %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-center p-5 border border-teal rounded-4 shadow-sm bg-light">
+      <p class="text-muted mb-2 fs-5">{% trans 'You haven’t chatted with anyone yet.' %}</p>
+      <p class="small text-muted">{% trans 'Start exploring pets and connect with owners to begin a conversation!'%}</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

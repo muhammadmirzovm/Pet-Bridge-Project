@@ -1,0 +1,24 @@
+{% extends "core_app/base.html" %}
+{% load crispy_forms_tags %}
+{% load i18n %}
+{% block title %}
+{{ form.instance.pk|yesno:"{% trans 'Edit Pet' %},{% trans 'Add Pet' %}" }}
+{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 700px;">
+  <h2 class="fw-bold main-heading text-center my-4">{{ form.instance.pk|yesno:"{% trans 'Edit Pet' %},{% trans 'Add Pet' %}" }} </h2>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form|crispy }}
+
+    <div class="mb-3">
+      <label for="id_photos" class="form-label">{% trans 'Upload Pet Photos' %}</label>
+      <input type="file" name="photos" id="id_photos" multiple class="form-control">
+    </div>
+
+    <button type="submit" class="button-teal">{% trans 'Save Pet' %}</button>
+  </form>
+</div>
+{% endblock %}
